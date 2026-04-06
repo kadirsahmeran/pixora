@@ -1,29 +1,65 @@
 {
   "expo": {
-    "name": "pixora",
+    "name": "Pixora",
     "slug": "pixora",
     "version": "1.0.0",
+    "scheme": "pixora",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0D1117"
     },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Pixora to save photos to your gallery.",
+          "savePhotosPermission": "Allow Pixora to save photos to your gallery.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Pixora to access your photos for profile picture.",
+          "cameraPermission": "Allow Pixora to use your camera for profile picture."
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "userInterfaceStyle": "dark",
+      "bundleIdentifier": "com.kado1907.pixora",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Allow Pixora to access your photos.",
+        "NSCameraUsageDescription": "Allow Pixora to use your camera.",
+        "NSPhotoLibraryAddUsageDescription": "Allow Pixora to save photos to your gallery."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0D1117",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.kado1907.pixora",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "userInterfaceStyle": "dark"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f46b0f54-327a-4357-9294-e865bb9a0282"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }
